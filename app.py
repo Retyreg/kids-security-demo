@@ -110,7 +110,7 @@ with st.sidebar:
     st.write(f"Модель: `{classifier.MODEL}`")
     if os.getenv("ANTHROPIC_API_KEY"):
         st.success("API-ключ найден")
-        if st.button("▶️ Запустить анализ", type="primary", use_container_width=True):
+        if st.button("▶️ Запустить анализ", type="primary", width="stretch"):
             results = run_analysis(df)
             st.success("Готово! Результаты сохранены в results.json")
     else:
@@ -203,7 +203,7 @@ def _row_style(row):
 
 st.dataframe(
     table_df.style.apply(_row_style, axis=1),
-    use_container_width=True,
+    width="stretch",
     hide_index=True,
 )
 st.caption("Красным подсвечены расхождения (пропуск или ложная тревога) при текущем пороге.")
